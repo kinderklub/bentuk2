@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dunia Bentuk Kinder Klub</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts - Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fefeff; 
+      background-image: radial-gradient(#f0fdf4 15%, transparent 15%), radial-gradient(#fef08a 15%, transparent 15%);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    
+    /* Premium Duolingo-style 3D buttons & cards */
+    .btn-3d {
+      position: relative;
+      transition: all 0.1s ease;
+      border-bottom-width: 5px;
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      border-bottom-width: 1px;
+    }
+    
+    /* Custom Scrollbar for scoreboard */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Animation effects */
+    @keyframes bounce-slow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-slow {
+      animation: bounce-slow 2.5s infinite;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.6)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(251, 191, 36, 0.9)); }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 1.8s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-200">
+
+  <!-- Toast Notification System (No Alert) -->
+  <div id="toast" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl border-2 border-slate-700 hidden transition-all duration-300 transform scale-95 opacity-0 flex items-center space-x-2">
+    <span id="toast-icon" class="text-amber-400"><i class="fas fa-info-circle"></i></span>
+    <span id="toast-text" class="font-bold text-sm"></span>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="bg-white border-b-4 border-slate-100 py-3 px-4 shadow-sm">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <!-- Brand Logo/Name -->
+        <div class="bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 text-white font-extrabold text-xl px-4 py-1.5 rounded-2xl shadow-md border-b-4 border-orange-600 tracking-wider transform -rotate-1">
+          KINDER KLUB
+        </div>
+      </div>
+      
+      <!-- Live Scoreboard (visible when playing) -->
+      <div id="live-header-score" class="hidden flex items-center space-x-4">
+        <div class="bg-emerald-100 text-emerald-700 font-extrabold px-3 py-1.5 rounded-xl flex items-center space-x-1.5 border border-emerald-200 shadow-sm animate-pulse-slow">
+          <i class="fas fa-check-circle text-lg"></i>
+          <span id="live-correct-count">0</span>
+        </div>
+        <div class="bg-rose-100 text-rose-700 font-extrabold px-3 py-1.5 rounded-xl flex items-center space-x-1.5 border border-rose-200 shadow-sm">
+          <i class="fas fa-times-circle text-lg"></i>
+          <span id="live-wrong-count">0</span>
+        </div>
+      </div>
+      
+      <!-- Exit/Back Button (active during setup or game) -->
+      <button id="btn-back-menu" class="hidden bg-rose-500 hover:bg-rose-400 text-white font-bold px-4 py-2 rounded-xl btn-3d border-b-4 border-rose-700 active:border-rose-500 flex items-center space-x-2 text-sm">
+        <i class="fas fa-arrow-left"></i>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-4xl w-full mx-auto p-4 flex flex-col justify-center">
+    
+    <!-- ==================== PAGE 1: HOME PAGE ==================== -->
+    <section id="page-home" class="w-full space-y-6">
+      
+      <!-- Mascot Greeting & Welcome Message -->
+      <div class="bg-gradient-to-br from-amber-100 via-yellow-50 to-orange-100 rounded-3xl p-6 border-4 border-amber-400 shadow-lg relative overflow-hidden flex flex-col md:flex-row items-center gap-6">
+        <!-- Cute Mascot (Kiko) -->
+        <div class="w-36 h-36 relative flex-shrink-0 animate-bounce-slow">
+          <!-- Colorful SVG Mascot -->
+          <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+            <!-- Body -->
+            <ellipse cx="50" cy="55" rx="35" ry="35" fill="#facc15" /> <!-- Yellow base -->
+            <ellipse cx="50" cy="55" rx="28" ry="32" fill="#fef08a" /> <!-- Light yellow tummy -->
+            <!-- Cute Dino Spikes -->
+            <path d="M 25 30 L 20 20 L 35 25" fill="#f97316" />
+            <path d="M 50 15 L 50 5 L 58 15" fill="#f97316" />
+            <path d="M 75 30 L 80 20 L 65 25" fill="#f97316" />
+            <!-- Eyes -->
+            <ellipse cx="38" cy="45" rx="7" ry="9" fill="white" />
+            <ellipse cx="38" cy="45" rx="3" ry="4" fill="#1e293b" />
+            <ellipse cx="62" cy="45" rx="7" ry="9" fill="white" />
+            <ellipse cx="62" cy="45" rx="3" ry="4" fill="#1e293b" />
+            <!-- Cheeks -->
+            <ellipse cx="28" cy="54" rx="4" ry="2" fill="#f87171" opacity="0.6" />
+            <ellipse cx="72" cy="54" rx="4" ry="2" fill="#f87171" opacity="0.6" />
+            <!-- Cute Smile Beak -->
+            <path d="M 44 50 Q 50 58 56 50 Z" fill="#f97316" />
+            <!-- Wings / Hands -->
+            <ellipse cx="14" cy="58" rx="6" ry="12" fill="#facc15" transform="rotate(-25 14 58)" />
+            <ellipse cx="86" cy="58" rx="6" ry="12" fill="#facc15" transform="rotate(25 86 58)" />
+          </svg>
+        </div>
+        
+        <!-- Speech Bubble -->
+        <div class="flex-grow space-y-2 text-center md:text-left z-10">
+          <div class="bg-white p-4 rounded-2xl border-2 border-amber-300 relative shadow-sm">
+            <!-- Speech Arrow -->
+            <div class="absolute left-1/2 md:-left-3 top-[-12px] md:top-1/2 transform -translate-x-1/2 md:translate-x-0 md:-translate-y-1/2 rotate-45 md:-rotate-45 w-6 h-6 bg-white border-l-2 border-t-2 border-amber-300"></div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-orange-600 mb-1">Hai Kawan-Kawan! 👋</h2>
+            <p class="text-slate-600 font-bold text-base md:text-lg">
+              Nama saya <span class="text-amber-500 font-extrabold">Kiko</span>! Jom kita teroka dunia bentuk 2D & 3D yang sangat menyeronokkan bersama-sama! Sedia untuk belajar dan bermain?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Play Setup & Registration Box -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Form Pendaftaran -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-sky-400 shadow-md flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-xl font-extrabold text-sky-600 mb-3 flex items-center">
+              <i class="fas fa-id-card mr-2"></i>Daftar Pemain Cilik
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-slate-700 font-bold mb-2 text-sm">Nama Anda:</label>
+                <input type="text" id="player-name" placeholder="Masukkan nama manja anda..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-400 focus:outline-none font-bold text-slate-800 bg-slate-50 placeholder-slate-400 transition-colors">
+              </div>
+              <div>
+                <label class="block text-slate-700 font-bold mb-2 text-sm flex items-center justify-between">
+                  <span>Kod Famili:</span>
+                  <span class="text-xs text-slate-400 font-semibold italic">(Untuk simpan rekod)</span>
+                </label>
+                <input type="text" id="family-code-input" placeholder="Contoh: FAMILI-AMIR" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-400 focus:outline-none font-bold text-slate-800 bg-slate-50 placeholder-slate-400 tracking-wider uppercase transition-colors">
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-start-setup" class="w-full py-4 bg-gradient-to-r from-lime-500 to-emerald-500 hover:from-lime-400 hover:to-emerald-400 text-white font-extrabold text-xl rounded-2xl btn-3d border-b-8 border-emerald-700 active:border-emerald-500 shadow-lg tracking-wide transition-all mt-4 flex items-center justify-center space-x-3">
+            <i class="fas fa-play-circle text-2xl"></i>
+            <span>MULA BERMAIN!</span>
+          </button>
+        </div>
+
+        <!-- Family Scoreboard History with Interactive Search Field -->
+        <div class="bg-white rounded-3xl p-6 border-4 border-purple-400 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <h3 class="text-xl font-extrabold text-purple-600 flex items-center">
+                <i class="fas fa-trophy mr-2 text-amber-500"></i>Rekod Famili
+              </h3>
+            </div>
+            
+            <p class="text-xs text-slate-500 font-bold mb-3">
+              Masukkan <span class="text-purple-600 font-extrabold">Kod Famili</span> dan klik <span class="text-indigo-600 font-extrabold">Trace 🔍</span> untuk mencari dan menyemak rekod skor:
+            </p>
+
+            <!-- Search Trace Field Box -->
+            <div class="flex gap-2 mb-4">
+              <input type="text" id="family-trace-input" placeholder="Cth: FAMILI-AMIR" class="flex-grow px-3 py-2.5 rounded-xl border-2 border-purple-200 focus:border-purple-400 focus:outline-none font-bold text-slate-800 bg-slate-50 placeholder-slate-400 uppercase tracking-wider text-xs">
+              
+              <button id="btn-load-family" class="bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl btn-3d border-b-4 border-indigo-700 active:border-indigo-500 flex items-center space-x-1">
+                <span>Trace</span>
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+
+            <!-- Scoreboard table list -->
+            <div class="overflow-y-auto max-h-[140px] space-y-2 pr-1" id="family-scores-list">
+              <!-- Placeholder Empty State -->
+              <div class="text-center py-6 text-slate-400" id="family-scores-empty">
+                <i class="fas fa-folder-open text-3xl mb-2 text-slate-300"></i>
+                <p class="text-xs font-bold">Tiada sejarah dijumpai.</p>
+                <p class="text-[10px] text-slate-400">Masukkan Kod Famili di atas & klik Trace.</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="pt-3 border-t border-slate-100 text-center">
+            <span class="text-xs font-bold text-slate-400">Rekod disimpan selamat di dalam peranti ini!</span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 2: SETUP GAME PAGE ==================== -->
+    <section id="page-setup" class="w-full space-y-6 hidden">
+      <div class="bg-white rounded-3xl p-6 border-4 border-amber-400 shadow-lg max-w-2xl mx-auto space-y-6">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-orange-600 text-center border-b-2 border-slate-100 pb-3">
+          🎯 Tetapkan Cabaran Anda
+        </h2>
+
+        <!-- Kategori Soalan (Multi-Select Enabled) -->
+        <div class="space-y-3">
+          <label class="block text-slate-700 font-extrabold text-base md:text-lg flex items-center">
+            <span class="bg-indigo-100 text-indigo-700 w-7 h-7 rounded-full flex items-center justify-center text-sm mr-2">1</span>
+            Pilih Kategori Soalan (Boleh pilih lebih daripada satu!):
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <button id="btn-cat-semua" data-cat="semua" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-indigo-700 bg-indigo-50 border-indigo-300 border-b-indigo-500 active:border-b-2 ring-4 ring-indigo-200">
+              🌈 Semua Kategori
+            </button>
+            <button data-cat="Kenal Pasti Bentuk 3D" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              📦 Bentuk 3D
+            </button>
+            <button data-cat="Kenal Pasti Bentuk Asas" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              📐 Bentuk Asas
+            </button>
+            <button data-cat="Kenali Bentangan Bentuk 3D" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              🗺️ Bentangan 3D
+            </button>
+            <button data-cat="Kenal Pasti Bentuk 2D" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              🟡 Bentuk 2D
+            </button>
+            <button data-cat="Lukis Bentuk 2D" class="btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              ✍️ Lukis & Trace
+            </button>
+          </div>
+        </div>
+
+        <!-- Tahap Kesukaran -->
+        <div class="space-y-3">
+          <label class="block text-slate-700 font-extrabold text-base md:text-lg flex items-center">
+            <span class="bg-amber-100 text-amber-700 w-7 h-7 rounded-full flex items-center justify-center text-sm mr-2">2</span>
+            Pilih Tahap Kesukaran:
+          </label>
+          <div class="grid grid-cols-3 gap-3">
+            <button data-diff="mudah" class="btn-diff py-3.5 rounded-2xl font-extrabold text-sm md:text-base border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              🟢 Mudah
+            </button>
+            <button data-diff="sederhana" class="btn-diff py-3.5 rounded-2xl font-extrabold text-sm md:text-base border-2 border-b-6 transition-all text-amber-700 bg-amber-50 border-amber-300 border-b-amber-500 active:border-b-2 scale-105 shadow-md ring-4 ring-amber-200">
+              🟡 Sederhana
+            </button>
+            <button data-diff="pro" class="btn-diff py-3.5 rounded-2xl font-extrabold text-sm md:text-base border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2">
+              🔥 Pro
+            </button>
+          </div>
+        </div>
+
+        <!-- Jumlah Soalan -->
+        <div class="space-y-3">
+          <label class="block text-slate-700 font-extrabold text-base md:text-lg flex items-center">
+            <span class="bg-sky-100 text-sky-700 w-7 h-7 rounded-full flex items-center justify-center text-sm mr-2">3</span>
+            Jumlah Soalan:
+          </label>
+          <div class="grid grid-cols-3 gap-3">
+            <button data-questions="10" class="btn-questions py-3 rounded-2xl font-extrabold border-2 border-b-6 border-sky-400 border-b-sky-600 bg-white active:border-b-2 text-slate-700 ring-4 ring-sky-200">
+              10 Soalan
+            </button>
+            <button data-questions="25" class="btn-questions py-3 rounded-2xl font-extrabold border-2 border-b-6 border-slate-200 border-b-slate-400 bg-white active:border-b-2 text-slate-700">
+              25 Soalan
+            </button>
+            <button data-questions="50" class="btn-questions py-3 rounded-2xl font-extrabold border-2 border-b-6 border-slate-200 border-b-slate-400 bg-white active:border-b-2 text-slate-700">
+              50 Soalan
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Permainan -->
+        <div class="space-y-3">
+          <label class="block text-slate-700 font-extrabold text-base md:text-lg flex items-center">
+            <span class="bg-purple-100 text-purple-700 w-7 h-7 rounded-full flex items-center justify-center text-sm mr-2">4</span>
+            Pilih Mode:
+          </label>
+          <div class="grid grid-cols-2 gap-4">
+            <button data-mode="biasa" class="btn-mode p-4 rounded-3xl border-2 border-b-6 transition-all flex flex-col items-center justify-center space-y-2 ring-4 ring-purple-200 border-purple-400 border-b-purple-600 bg-purple-50">
+              <i class="fas fa-smile text-3xl text-purple-500"></i>
+              <span class="font-extrabold text-purple-700">Mode Biasa</span>
+              <span class="text-xs text-purple-500 text-center font-semibold">Santai & Tiada had masa</span>
+            </button>
+            
+            <button data-mode="cabaran" class="btn-mode p-4 rounded-3xl border-2 border-b-6 transition-all flex flex-col items-center justify-center space-y-2 border-slate-200 border-b-slate-400 bg-white">
+              <i class="fas fa-stopwatch text-3xl text-rose-500"></i>
+              <span class="font-extrabold text-slate-700">Mode Cabaran</span>
+              <!-- Updated duration description to 2 minutes -->
+              <span class="text-xs text-slate-400 text-center font-semibold">2 Minit untuk menjawab!</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="btn-launch" class="w-full py-4 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-white font-extrabold text-xl rounded-2xl btn-3d border-b-8 border-orange-700 active:border-orange-500 shadow-md flex items-center justify-center space-x-2">
+          <span>Sedia... JOM MULAKAN!</span>
+          <i class="fas fa-rocket animate-pulse-glow"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: GAME SCREEN ==================== -->
+    <section id="page-game" class="w-full space-y-4 hidden">
+      
+      <!-- Top Progress tracker -->
+      <div class="bg-white rounded-2xl p-4 border-2 border-slate-100 shadow-sm space-y-3">
+        <div class="flex justify-between items-center text-xs md:text-sm font-extrabold text-slate-500">
+          <div class="flex items-center space-x-2">
+            <span class="bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg">Soalan <span id="current-q-num">1</span>/<span id="total-q-num">10</span></span>
+            <span class="text-indigo-600 bg-indigo-50 px-2 py-1 rounded-lg" id="category-badge">Bentuk 3D</span>
+          </div>
+          <!-- Mode badge -->
+          <div id="game-mode-badge" class="bg-purple-100 text-purple-700 px-2.5 py-1 rounded-lg flex items-center space-x-1">
+            <i class="fas fa-smile"></i>
+            <span>Biasa</span>
+          </div>
+        </div>
+
+        <!-- Timer Bar for Challenge Mode -->
+        <div id="timer-container" class="w-full h-3 bg-slate-100 rounded-full overflow-hidden relative hidden">
+          <div id="timer-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 w-full transition-all duration-100 ease-linear"></div>
+        </div>
+
+        <!-- Custom Dot Progress Map -->
+        <div id="progress-dots" class="flex items-center space-x-1.5 overflow-x-auto py-1 justify-start">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Main Question & Media Box -->
+      <div class="bg-white rounded-3xl p-6 border-4 border-indigo-400 shadow-lg space-y-6">
+        
+        <!-- Question Prompt -->
+        <h3 id="question-text" class="text-xl md:text-2xl font-extrabold text-slate-800 text-center leading-relaxed">
+          Sila kenal pasti bentuk 3D di bawah.
+        </h3>
+
+        <!-- Media Display (SVG or Image Representation) -->
+        <div id="media-container" class="bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 p-6 flex flex-col items-center justify-center min-h-[220px] relative overflow-hidden">
+          <!-- Dynamic SVG assets go here -->
+          <div id="svg-host" class="w-full max-w-[200px] h-48 flex items-center justify-center"></div>
+          
+          <!-- Tracing Area for Tracing / Drawing Category -->
+          <div id="canvas-host" class="absolute inset-0 bg-white hidden flex-col items-center justify-center">
+            <canvas id="drawing-canvas" class="border-2 border-amber-300 rounded-2xl bg-amber-50 touch-none shadow-inner cursor-crosshair"></canvas>
+            <p class="text-xs text-amber-600 font-extrabold mt-2 animate-bounce flex items-center">
+              <i class="fas fa-hand-pointer mr-1.5"></i>Sambung titik-titik bercahaya untuk melukis bentuk!
+            </p>
+          </div>
+        </div>
+
+        <!-- Option Selections (Multi-Colored) -->
+        <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Generates colored buttons dynamically cycling through different colors -->
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== PAGE 4: SCORE ANALYSIS PAGE ==================== -->
+    <section id="page-analysis" class="w-full space-y-6 hidden">
+      <div class="bg-white rounded-3xl p-6 border-4 border-amber-400 shadow-lg space-y-6">
+        
+        <!-- Final Greeting Header -->
+        <div class="text-center space-y-2">
+          <div class="w-28 h-28 mx-auto animate-bounce-slow">
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md" id="mascot-final">
+              <!-- Happy/Cheering Mascot SVG -->
+            </svg>
+          </div>
+          <h2 class="text-3xl font-extrabold text-amber-500" id="final-praise">Syabas! Hebat Sungguh!</h2>
+          <p class="text-slate-500 font-bold text-sm md:text-base">Anda telah berjaya menamatkan semua soalan Matematik Bentuk!</p>
+        </div>
+
+        <!-- Big Score Panel -->
+        <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-rose-500 text-white rounded-3xl p-6 text-center shadow-lg relative overflow-hidden max-w-sm mx-auto border-b-8 border-orange-700">
+          <div class="absolute -top-6 -left-6 w-20 h-20 bg-white opacity-10 rounded-full"></div>
+          <div class="absolute -bottom-6 -right-6 w-24 h-24 bg-white opacity-10 rounded-full"></div>
+          
+          <span class="text-xs font-bold bg-white/20 uppercase tracking-widest px-3 py-1 rounded-full text-white/95">SKOR ANDA</span>
+          <div class="text-6xl md:text-7xl font-extrabold my-2 flex items-center justify-center">
+            <span id="final-score-value">8</span>
+            <span class="text-3xl opacity-80 mx-1">/</span>
+            <span id="final-score-total" class="text-4xl opacity-90">10</span>
+          </div>
+          
+          <div class="bg-white/10 px-4 py-2 rounded-2xl mt-1 text-xs font-bold inline-flex items-center space-x-1">
+            <i class="fas fa-id-badge"></i>
+            <span id="final-player-display">Khairul</span>
+            <span class="opacity-50">|</span>
+            <i class="fas fa-home"></i>
+            <span id="final-family-display" class="uppercase">FAMILI-KID</span>
+          </div>
+        </div>
+
+        <!-- Correct vs Incorrect Detailed Review -->
+        <div class="space-y-4">
+          <h3 class="text-xl font-extrabold text-slate-800 flex items-center">
+            <i class="fas fa-chart-pie mr-2 text-indigo-500"></i>Analisis Jawapan Soalan
+          </h3>
+
+          <div class="space-y-3 overflow-y-auto max-h-[300px] pr-1" id="analysis-list">
+            <!-- Dynamic Review list of each question with correct & wrong indicators -->
+          </div>
+        </div>
+
+        <!-- Final Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+          <button id="btn-replay" class="py-4 bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-lg rounded-2xl btn-3d border-b-6 border-emerald-700 active:border-emerald-500 shadow-md flex items-center justify-center space-x-2">
+            <i class="fas fa-redo-alt"></i>
+            <span>Main Semula</span>
+          </button>
+          
+          <button id="btn-home" class="py-4 bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-lg rounded-2xl btn-3d border-b-6 border-indigo-700 active:border-indigo-500 shadow-md flex items-center justify-center space-x-2">
+            <i class="fas fa-home"></i>
+            <span>Ke Menu Utama</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Info / Branding (Cleaned as requested) -->
+  <footer class="bg-white py-4 border-t border-slate-100 text-center text-xs font-extrabold text-slate-400 mt-6">
+    <div class="max-w-4xl mx-auto flex justify-center items-center px-4">
+      <p class="tracking-wide">Made by Kinder Klub</p>
+    </div>
+  </footer>
+
+  <!-- Main Game Engine Script -->
+  <script type="module">
+    // ==========================================
+    // AUDIO SYNTHESIS ENGINE (Kalis Lag / Safe Initialization)
+    // ==========================================
+    let audioCtx = null;
+    
+    function playBeep(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+          osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.5);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.3);
+          gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(200, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.1);
+        } else if (type === 'finish') {
+          osc.type = 'sine';
+          const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+          notes.forEach((freq, idx) => {
+            const oscNode = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            oscNode.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            oscNode.type = 'triangle';
+            oscNode.frequency.setValueAtTime(freq, audioCtx.currentTime + (idx * 0.08));
+            gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime + (idx * 0.08));
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + (idx * 0.08) + 0.25);
+            oscNode.start(audioCtx.currentTime + (idx * 0.08));
+            oscNode.stop(audioCtx.currentTime + (idx * 0.08) + 0.3);
+          });
+        }
+      } catch (e) {
+        console.warn("Audio tidak dapat dimainkan pada peranti ini:", e);
+      }
+    }
+
+    // ==========================================
+    // SVGs FOR SHAPES (Premium Vectors)
+    // ==========================================
+    const svgDatabase = {
+      kubus: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 50 15 L 85 30 L 85 70 L 50 85 L 15 70 L 15 30 Z" fill="#3b82f6" opacity="0.8" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M 50 15 L 50 85" stroke="#1d4ed8" stroke-width="2" />
+        <path d="M 15 30 L 50 45 L 85 30" fill="none" stroke="#1d4ed8" stroke-width="2" />
+      </svg>`,
+      kuboid: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 30 15 L 85 15 L 85 65 L 30 65 Z" fill="#10b981" opacity="0.8" stroke="#047857" stroke-width="2"/>
+        <path d="M 15 35 L 30 15" stroke="#047857" stroke-width="2" />
+        <path d="M 70 35 L 85 15" stroke="#047857" stroke-width="2" />
+        <path d="M 70 85 L 85 65" stroke="#047857" stroke-width="2" />
+        <path d="M 15 35 L 70 35 L 70 85 L 15 85 Z" fill="#34d399" opacity="0.9" stroke="#047857" stroke-width="2"/>
+      </svg>`,
+      kon: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 50 15 L 80 75 Q 50 85 20 75 Z" fill="#f59e0b" opacity="0.85" stroke="#b45309" stroke-width="2"/>
+        <ellipse cx="50" cy="75" rx="30" ry="10" fill="#fca5a5" opacity="0.4" stroke="#b45309" stroke-width="2"/>
+      </svg>`,
+      silinder: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 25 25 L 25 75 Q 50 85 75 75 L 75 25 Z" fill="#ec4899" opacity="0.8" stroke="#be185d" stroke-width="2"/>
+        <ellipse cx="50" cy="25" rx="25" ry="10" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
+        <ellipse cx="50" cy="75" rx="25" ry="10" fill="none" stroke="#be185d" stroke-width="2" stroke-dasharray="3,3"/>
+      </svg>`,
+      sfera: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <defs>
+          <radialGradient id="sphereGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#a7f3d0" />
+            <stop offset="60%" stop-color="#059669" />
+            <stop offset="100%" stop-color="#064e3b" />
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="38" fill="url(#sphereGrad)" stroke="#047857" stroke-width="2"/>
+        <ellipse cx="50" cy="50" rx="38" ry="12" fill="none" stroke="#a7f3d0" opacity="0.4" stroke-dasharray="4,4"/>
+      </svg>`,
+      piramid: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 50 15 L 15 75 L 60 85 Z" fill="#8b5cf6" opacity="0.8" stroke="#6d28d9" stroke-width="2"/>
+        <path d="M 50 15 L 60 85 L 85 70 Z" fill="#a78bfa" opacity="0.9" stroke="#6d28d9" stroke-width="2"/>
+      </svg>`,
+
+      // REAL-WORLD OBJECTS
+      obj_dadu: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <path d="M 50 15 L 85 30 L 85 70 L 50 85 L 15 70 L 15 30 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+        <path d="M 50 15 L 50 85" stroke="#b91c1c" stroke-width="2" />
+        <path d="M 15 30 L 50 45 L 85 30" fill="none" stroke="#b91c1c" stroke-width="2" />
+        <circle cx="50" cy="30" r="3.5" fill="white"/>
+        <circle cx="35" cy="24" r="3.5" fill="white"/>
+        <circle cx="65" cy="36" r="3.5" fill="white"/>
+        <circle cx="32" cy="55" r="3.5" fill="white"/>
+        <circle cx="68" cy="55" r="3.5" fill="white"/>
+      </svg>`,
+      obj_bola: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <circle cx="50" cy="50" r="38" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <path d="M 50 35 L 60 42 L 56 54 L 44 54 L 40 42 Z" fill="#0f172a" />
+        <line x1="50" y1="35" x2="50" y2="12" stroke="#334155" stroke-width="2"/>
+        <line x1="60" y1="42" x2="82" y2="35" stroke="#334155" stroke-width="2"/>
+        <line x1="56" y1="54" x2="72" y2="72" stroke="#334155" stroke-width="2"/>
+        <line x1="44" y1="54" x2="28" y2="72" stroke="#334155" stroke-width="2"/>
+        <line x1="40" y1="42" x2="18" y2="35" stroke="#334155" stroke-width="2"/>
+      </svg>`,
+      obj_tin: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <path d="M 30 25 L 30 75 Q 50 85 70 75 L 70 25 Z" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2"/>
+        <ellipse cx="50" cy="25" rx="20" ry="8" fill="#e2e8f0" stroke="#1d4ed8" stroke-width="2"/>
+        <path d="M 35 45 Q 50 55 65 45" fill="none" stroke="#ef4444" stroke-width="4" />
+        <ellipse cx="50" cy="75" rx="20" ry="8" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+      </svg>`,
+      obj_aiskrim: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <path d="M 50 85 L 30 45 Q 50 52 70 45 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <line x1="38" y1="50" x2="55" y2="80" stroke="#78350f" opacity="0.3"/>
+        <line x1="62" y1="50" x2="45" y2="80" stroke="#78350f" opacity="0.3"/>
+        <circle cx="50" cy="38" r="18" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+        <circle cx="43" cy="32" r="4" fill="white" opacity="0.4"/>
+      </svg>`,
+      obj_piramid_mesir: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <path d="M 50 20 L 15 75 L 65 82 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+        <path d="M 50 20 L 65 82 L 85 68 Z" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+        <line x1="32" y1="48" x2="57" y2="51" stroke="#d97706" stroke-width="1.5"/>
+        <line x1="23" y1="62" x2="61" y2="66" stroke="#d97706" stroke-width="1.5"/>
+      </svg>`,
+
+      // 2D SHAPES
+      segi_empat_sama: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <rect x="20" y="20" width="60" height="60" rx="4" fill="#3b82f6" opacity="0.8" stroke="#1d4ed8" stroke-width="3"/>
+      </svg>`,
+      segi_empat_tepat: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <rect x="15" y="30" width="70" height="40" rx="4" fill="#10b981" opacity="0.8" stroke="#047857" stroke-width="3"/>
+      </svg>`,
+      segitiga: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <polygon points="50,15 85,80 15,80" fill="#f59e0b" opacity="0.8" stroke="#b45309" stroke-width="3"/>
+      </svg>`,
+      bulatan: `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <circle cx="50" cy="50" r="35" fill="#ec4899" opacity="0.8" stroke="#be185d" stroke-width="3"/>
+      </svg>`,
+
+      // BENTANGAN SHAPES
+      bentangan_kubus: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <g fill="#f3f4f6" stroke="#475569" stroke-width="2">
+          <rect x="40" y="10" width="20" height="20" />
+          <rect x="40" y="30" width="20" height="20" />
+          <rect x="20" y="30" width="20" height="20" />
+          <rect x="60" y="30" width="20" height="20" />
+          <rect x="40" y="50" width="20" height="20" />
+          <rect x="40" y="70" width="20" height="20" />
+        </g>
+      </svg>`,
+      bentangan_silinder: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <g fill="#f3f4f6" stroke="#475569" stroke-width="2">
+          <circle cx="50" cy="20" r="12" />
+          <rect x="25" y="35" width="50" height="30" />
+          <circle cx="50" cy="80" r="12" />
+        </g>
+      </svg>`,
+      bentangan_kon: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <path d="M 50 15 A 35 35 0 0 1 80 50 L 50 50 Z" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+        <circle cx="50" cy="72" r="12" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+      </svg>`,
+      bentangan_piramid: `<svg viewBox="0 0 100 100" class="w-full h-full">
+        <rect x="35" y="35" width="30" height="30" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+        <polygon points="35,35 65,35 50,10" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+        <polygon points="35,65 65,65 50,90" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+        <polygon points="35,35 35,65 10,50" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+        <polygon points="65,35 65,65 90,50" fill="#f3f4f6" stroke="#475569" stroke-width="2" />
+      </svg>`
+    };
+
+    // ==========================================
+    // MASCOT EMOTIONS
+    // ==========================================
+    function getMascotSVG(emotion) {
+      let mouth = `<path d="M 44 50 Q 50 58 56 50 Z" fill="#f97316" />`;
+      let eyes = `
+        <ellipse cx="38" cy="45" rx="7" ry="9" fill="white" />
+        <ellipse cx="38" cy="45" rx="3" ry="4" fill="#1e293b" />
+        <ellipse cx="62" cy="45" rx="7" ry="9" fill="white" />
+        <ellipse cx="62" cy="45" rx="3" ry="4" fill="#1e293b" />`;
+      
+      if (emotion === 'victory') {
+        eyes = `
+          <polygon points="38,38 43,48 33,43 43,43 33,48" fill="#f97316" />
+          <polygon points="62,38 67,48 57,43 67,43 57,48" fill="#f97316" />`;
+        mouth = `<path d="M 40 50 Q 50 68 60 50 Z" fill="#f97316" />`;
+      } else if (emotion === 'sad') {
+        eyes = `
+          <path d="M 32 45 Q 38 40 44 45" stroke="#1e293b" stroke-width="3" fill="none" />
+          <path d="M 56 45 Q 62 40 68 45" stroke="#1e293b" stroke-width="3" fill="none" />`;
+        mouth = `<path d="M 44 56 Q 50 48 56 56" stroke="#f97316" stroke-width="3" fill="none" />`;
+      }
+
+      return `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+        <ellipse cx="50" cy="55" rx="35" ry="35" fill="#facc15" />
+        <ellipse cx="50" cy="55" rx="28" ry="32" fill="#fef08a" />
+        <path d="M 25 30 L 20 20 L 35 25" fill="#f97316" />
+        <path d="M 50 15 L 50 5 L 58 15" fill="#f97316" />
+        <path d="M 75 30 L 80 20 L 65 25" fill="#f97316" />
+        ${eyes}
+        <ellipse cx="28" cy="54" rx="4" ry="2" fill="#f87171" opacity="0.6" />
+        <ellipse cx="72" cy="54" rx="4" ry="2" fill="#f87171" opacity="0.6" />
+        ${mouth}
+        <ellipse cx="14" cy="58" rx="6" ry="12" fill="#facc15" transform="rotate(-25 14 58)" />
+        <ellipse cx="86" cy="58" rx="6" ry="12" fill="#facc15" transform="rotate(25 86 58)" />
+      </svg>`;
+    }
+
+    // ==========================================
+    // QUESTION BANK GENERATION (Diverse Topics)
+    // ==========================================
+    const originalQuestions = [
+      // CATEGORY 1: Kenal pasti bentuk 3D
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "pictorial",
+        asset: "obj_dadu",
+        text: "Apakah bentuk 3D bagi objek dadu sebenar ini?",
+        options: ["Kubus", "Kuboid", "Silinder", "Kon"],
+        answer: "Kubus",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "pictorial",
+        asset: "obj_bola",
+        text: "Apakah bentuk 3D bagi sebiji bola sepak?",
+        options: ["Sfera", "Silinder", "Kon", "Piramid"],
+        answer: "Sfera",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "pictorial",
+        asset: "obj_tin",
+        text: "Tin minuman kegemaran anda ini mempunyai bentuk 3D apa?",
+        options: ["Silinder", "Kubus", "Kon", "Kuboid"],
+        answer: "Silinder",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "pictorial",
+        asset: "obj_aiskrim",
+        text: "Bahagian bawah kon aiskrim ini menyerupai bentuk 3D apa?",
+        options: ["Kon", "Piramid", "Sfera", "Silinder"],
+        answer: "Kon",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "pictorial",
+        asset: "obj_piramid_mesir",
+        text: "Bentuk khazanah purba Mesir ini dikenali sebagai bentuk apa?",
+        options: ["Piramid", "Kubus", "Kon", "Silinder"],
+        answer: "Piramid",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "textual",
+        asset: "kubus",
+        text: "Sebuah kubus mempunyai berapa banyak bucu kesemuanya?",
+        options: ["8 bucu", "6 bucu", "12 bucu", "4 bucu"],
+        answer: "8 bucu",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "textual",
+        asset: "sfera",
+        text: "Bentuk 3D manakah yang langsung tidak mempunyai sebarang bucu atau permukaan rata?",
+        options: ["Sfera", "Silinder", "Kon", "Piramid"],
+        answer: "Sfera",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Kenal Pasti Bentuk 3D",
+        type: "textual",
+        asset: "piramid",
+        text: "Sebuah piramid tapak segi empat mempunyai berapa bucu secara keseluruhan?",
+        options: ["5 bucu", "4 bucu", "8 bucu", "6 bucu"],
+        answer: "5 bucu",
+        difficulty: "pro"
+      },
+
+      // CATEGORY 2: Kenal pasti bentuk asas
+      {
+        category: "Kenal Pasti Bentuk Asas",
+        type: "pictorial",
+        asset: "kubus",
+        text: "Apakah bentuk asas bagi setiap permukaan rata sebuah Kubus?",
+        options: ["Segi empat sama", "Segi empat tepat", "Segitiga", "Bulatan"],
+        answer: "Segi empat sama",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk Asas",
+        type: "pictorial",
+        asset: "silinder",
+        text: "Silinder mempunyai 2 permukaan rata berbentuk asas apa?",
+        options: ["Bulatan", "Segitiga", "Segi empat sama", "Segi empat tepat"],
+        answer: "Bulatan",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk Asas",
+        type: "textual",
+        asset: "kuboid",
+        text: "Saya mempunyai 6 permukaan rata. Permukaan saya terdiri daripada bentuk asas segi empat tepat. Siapakah saya?",
+        options: ["Kuboid", "Kubus", "Silinder", "Kon"],
+        answer: "Kuboid",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Kenal Pasti Bentuk Asas",
+        type: "textual",
+        asset: "piramid",
+        text: "Sebuah piramid dibentuk daripada gabungan bentuk-bentuk asas apa?",
+        options: ["Segi empat sama & Segitiga", "Segitiga & Bulatan", "Segi empat tepat & Bulatan", "Segi empat sama sahaja"],
+        answer: "Segi empat sama & Segitiga",
+        difficulty: "pro"
+      },
+
+      // CATEGORY 3: Kenali bentangan bentuk 3D
+      {
+        category: "Kenali Bentangan Bentuk 3D",
+        type: "pictorial",
+        asset: "bentangan_kubus",
+        text: "Apabila bentangan rata ini dilipat, ia akan menghasilkan bentuk 3D apa?",
+        options: ["Kubus", "Kuboid", "Piramid", "Kon"],
+        answer: "Kubus",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Kenali Bentangan Bentuk 3D",
+        type: "pictorial",
+        asset: "bentangan_silinder",
+        text: "Bentuk manakah yang terhasil daripada bentangan dua bulatan dan satu segi empat tepat ini?",
+        options: ["Silinder", "Kon", "Kubus", "Sfera"],
+        answer: "Silinder",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Kenali Bentangan Bentuk 3D",
+        type: "pictorial",
+        asset: "bentangan_kon",
+        text: "Kenal pasti bentuk 3D yang boleh dihasilkan menggunakan bentangan melengkung dengan satu bulatan kecil ini?",
+        options: ["Kon", "Silinder", "Sfera", "Piramid"],
+        answer: "Kon",
+        difficulty: "pro"
+      },
+      {
+        category: "Kenali Bentangan Bentuk 3D",
+        type: "pictorial",
+        asset: "bentangan_piramid",
+        text: "Bentangan ini mempunyai 1 segi empat sama di tengah dan 4 segitiga di sekelilingnya. Apakah ia?",
+        options: ["Piramid", "Kubus", "Kon", "Silinder"],
+        answer: "Piramid",
+        difficulty: "pro"
+      },
+
+      // CATEGORY 4: Kenal pasti bentuk 2D
+      {
+        category: "Kenal Pasti Bentuk 2D",
+        type: "pictorial",
+        asset: "segi_empat_sama",
+        text: "Apakah nama bentuk 2D yang mempunyai empat sisi yang sama panjang ini?",
+        options: ["Segi empat sama", "Segi empat tepat", "Segitiga", "Bulatan"],
+        answer: "Segi empat sama",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 2D",
+        type: "pictorial",
+        asset: "segi_empat_tepat",
+        text: "Apakah bentuk 2D bagi sebuah papan hitam sekolah yang panjang ini?",
+        options: ["Segi empat tepat", "Segi empat sama", "Segitiga", "Bulatan"],
+        answer: "Segi empat tepat",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 2D",
+        type: "pictorial",
+        asset: "segitiga",
+        text: "Apakah bentuk 2D yang mempunyai 3 sisi lurus dan 3 bucu tajam?",
+        options: ["Segitiga", "Bulatan", "Segi empat sama", "Segi empat tepat"],
+        answer: "Segitiga",
+        difficulty: "mudah"
+      },
+      {
+        category: "Kenal Pasti Bentuk 2D",
+        type: "textual",
+        asset: "bulatan",
+        text: "Bentuk 2D manakah yang hanya mempunyai 1 sisi melengkung dan tiada langsung bucu?",
+        options: ["Bulatan", "Segitiga", "Segi empat sama", "Segi empat tepat"],
+        answer: "Bulatan",
+        difficulty: "sederhana"
+      },
+
+      // CATEGORY 5: Lukis bentuk 2D (Interactive Tracing Game)
+      {
+        category: "Lukis Bentuk 2D",
+        type: "tracing",
+        shapeType: "square",
+        text: "Mari kita melukis SEGI EMPAT SAMA! Sambungkan semua titik bercahaya mengikut urutan.",
+        options: ["Selesai Melukis!"],
+        answer: "Selesai Melukis!",
+        difficulty: "mudah"
+      },
+      {
+        category: "Lukis Bentuk 2D",
+        type: "tracing",
+        shapeType: "triangle",
+        text: "Mari kita melukis SEGITIGA! Sambungkan 3 titik bucu bercahaya menggunakan jari anda.",
+        options: ["Selesai Melukis!"],
+        answer: "Selesai Melukis!",
+        difficulty: "sederhana"
+      },
+      {
+        category: "Lukis Bentuk 2D",
+        type: "tracing",
+        shapeType: "rectangle",
+        text: "Mari kita melukis SEGI EMPAT TEPAT! Hubungkan setiap bucu untuk membentuk sisi lurus.",
+        options: ["Selesai Melukis!"],
+        answer: "Selesai Melukis!",
+        difficulty: "pro"
+      }
+    ];
+
+    // ==========================================
+    // STABLE LOCAL STORAGE ENGINE
+    // ==========================================
+    let localHistory = [];
+    try {
+      localHistory = JSON.parse(localStorage.getItem('kinder_klub_local_scores') || '[]');
+    } catch (e) {
+      console.warn("Ralat membaca localStorage:", e);
+    }
+
+    // ==========================================
+    // STATE VARIABLES
+    // ==========================================
+    let currentQuestions = [];
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let wrongCount = 0;
+    let selectedDifficulty = "sederhana";
+    let selectedCategories = new Set(["semua"]); 
+    let totalQuestionsCount = 10;
+    let gameMode = "biasa";
+    let timerInterval = null;
+    let timeLeft = 120; // 2 Minutes for Challenge Mode
+    let questionAnswersHistory = [];
+
+    // Tracing system state variables
+    let tracePoints = [];
+    let userTracePath = [];
+    let isDrawing = false;
+    let currentTraceTargetIdx = 0;
+
+    // ==========================================
+    // UI ELEMENTS SELECTORS
+    // ==========================================
+    const pageHome = document.getElementById('page-home');
+    const pageSetup = document.getElementById('page-setup');
+    const pageGame = document.getElementById('page-game');
+    const pageAnalysis = document.getElementById('page-analysis');
+
+    const playerNameInput = document.getElementById('player-name');
+    const familyCodeInput = document.getElementById('family-code-input');
+    const btnStartSetup = document.getElementById('btn-start-setup');
+    const btnLaunch = document.getElementById('btn-launch');
+    const btnBackMenu = document.getElementById('btn-back-menu');
+    const btnReplay = document.getElementById('btn-replay');
+    const btnHome = document.getElementById('btn-home');
+    const btnLoadFamily = document.getElementById('btn-load-family');
+
+    const liveHeaderScore = document.getElementById('live-header-score');
+    const liveCorrectCount = document.getElementById('live-correct-count');
+    const liveWrongCount = document.getElementById('live-wrong-count');
+
+    // ==========================================
+    // UTILITY: SHOW TOAST
+    // ==========================================
+    function showToast(text, type = "info") {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
+
+      if (!toast || !toastText || !toastIcon) return;
+
+      toastText.innerText = text;
+      
+      if (type === 'success') {
+        toastIcon.innerHTML = `<i class="fas fa-check-circle text-emerald-400 text-lg"></i>`;
+        toast.className = "fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl border-2 border-emerald-500 flex items-center space-x-2 transition-all duration-300";
+      } else if (type === 'error') {
+        toastIcon.innerHTML = `<i class="fas fa-exclamation-triangle text-rose-400 text-lg"></i>`;
+        toast.className = "fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl border-2 border-rose-500 flex items-center space-x-2 transition-all duration-300";
+      } else {
+        toastIcon.innerHTML = `<i class="fas fa-info-circle text-sky-400 text-lg"></i>`;
+        toast.className = "fixed top-5 left-1/2 transform -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-xl border-2 border-sky-500 flex items-center space-x-2 transition-all duration-300";
+      }
+
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('opacity-100');
+        toast.classList.remove('scale-95');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'scale-95');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // ==========================================
+    // NAVIGATION FLOW HANDLERS
+    // ==========================================
+    function switchPage(targetPage) {
+      if (!targetPage) return;
+      pageHome.classList.add('hidden');
+      pageSetup.classList.add('hidden');
+      pageGame.classList.add('hidden');
+      pageAnalysis.classList.add('hidden');
+
+      targetPage.classList.remove('hidden');
+
+      if (targetPage === pageHome) {
+        btnBackMenu.classList.add('hidden');
+        liveHeaderScore.classList.add('hidden');
+      } else {
+        btnBackMenu.classList.remove('hidden');
+      }
+    }
+
+    // Back to Menu Event
+    btnBackMenu.addEventListener('click', () => {
+      playBeep('click');
+      clearInterval(timerInterval);
+      switchPage(pageHome);
+    });
+
+    // Step 1: Mula Bermain -> Move to Setup Page
+    btnStartSetup.addEventListener('click', () => {
+      playBeep('click');
+      const name = playerNameInput.value.trim();
+      if (!name) {
+        showToast("Sila masukkan nama manja anda terlebih dahulu! 😊", "error");
+        return;
+      }
+      switchPage(pageSetup);
+    });
+
+    // Kategori Soalan Setup Buttons with MULTI-SELECT support
+    document.querySelectorAll('.btn-category').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playBeep('click');
+        const cat = btn.getAttribute('data-cat');
+        
+        if (cat === 'semua') {
+          selectedCategories.clear();
+          selectedCategories.add('semua');
+        } else {
+          selectedCategories.delete('semua');
+          
+          if (selectedCategories.has(cat)) {
+            selectedCategories.delete(cat);
+          } else {
+            selectedCategories.add(cat);
+          }
+          
+          if (selectedCategories.size === 0) {
+            selectedCategories.add('semua');
+          }
+        }
+        
+        // Update styling of all category buttons to reflect selected state
+        document.querySelectorAll('.btn-category').forEach(b => {
+          const bCat = b.getAttribute('data-cat');
+          if (selectedCategories.has(bCat)) {
+            if (bCat === 'semua') {
+              b.className = "btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-indigo-700 bg-indigo-50 border-indigo-300 border-b-indigo-500 active:border-b-2 ring-4 ring-indigo-100 scale-105 shadow-sm";
+            } else {
+              b.className = "btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-emerald-700 bg-emerald-50 border-emerald-400 border-b-emerald-600 ring-4 ring-emerald-100 scale-105 shadow-sm";
+            }
+          } else {
+            b.className = "btn-category p-3 rounded-2xl font-extrabold text-xs md:text-sm border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2";
+          }
+        });
+      });
+    });
+
+    // Difficulty selection setup buttons
+    document.querySelectorAll('.btn-diff').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        playBeep('click');
+        document.querySelectorAll('.btn-diff').forEach(b => {
+          b.className = "btn-diff py-3.5 rounded-2xl font-extrabold text-sm md:text-base border-2 border-b-6 transition-all text-slate-700 bg-white border-slate-200 border-b-slate-400 active:border-b-2";
+        });
+        const diff = btn.getAttribute('data-diff');
+        selectedDifficulty = diff;
+        
+        let colorClasses = "";
+        if (diff === 'mudah') colorClasses = "text-emerald-700 bg-emerald-50 border-emerald-400 border-b-emerald-600 ring-4 ring-emerald-100 scale-105 shadow-md";
+        if (diff === 'sederhana') colorClasses = "text-amber-700 bg-amber-50 border-amber-300 border-b-amber-500 ring-4 ring-amber-100 scale-105 shadow-md";
+        if (diff === 'pro') colorClasses = "text-rose-700 bg-rose-50 border-rose-400 border-b-rose-600 ring-4 ring-rose-100 scale-105 shadow-md";
+        
+        btn.className = `btn-diff py-3.5 rounded-2xl font-extrabold text-sm md:text-base border-2 border-b-6 transition-all ${colorClasses}`;
+      });
+    });
+
+    // Question count selection buttons
+    document.querySelectorAll('.btn-questions').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playBeep('click');
+        document.querySelectorAll('.btn-questions').forEach(b => {
+          b.className = "btn-questions py-3 rounded-2xl font-extrabold border-2 border-b-6 border-slate-200 border-b-slate-400 bg-white active:border-b-2 text-slate-700";
+        });
+        totalQuestionsCount = parseInt(btn.getAttribute('data-questions'));
+        btn.className = "btn-questions py-3 rounded-2xl font-extrabold border-2 border-b-6 border-sky-400 border-b-sky-600 bg-white active:border-b-2 text-slate-700 ring-4 ring-sky-100";
+      });
+    });
+
+    // Game Mode selection buttons
+    document.querySelectorAll('.btn-mode').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playBeep('click');
+        document.querySelectorAll('.btn-mode').forEach(b => {
+          b.className = "btn-mode p-4 rounded-3xl border-2 border-b-6 transition-all flex flex-col items-center justify-center space-y-2 border-slate-200 border-b-slate-400 bg-white";
+        });
+        gameMode = btn.getAttribute('data-mode');
+        btn.className = "btn-mode p-4 rounded-3xl border-2 border-b-6 transition-all flex flex-col items-center justify-center space-y-2 ring-4 ring-purple-200 border-purple-400 border-b-purple-600 bg-purple-50";
+      });
+    });
+
+    // Launch Game Event
+    btnLaunch.addEventListener('click', () => {
+      playBeep('click');
+      startGameSession();
+    });
+
+    // ==========================================
+    // GAMEPLAY SESSION ENGINE (Anti-Kurang / Always Accurate Question Count)
+    // ==========================================
+    function startGameSession() {
+      // 1. Filter original questions based on multiple selected categories
+      let catFiltered = originalQuestions;
+      if (!selectedCategories.has("semua")) {
+        catFiltered = originalQuestions.filter(q => selectedCategories.has(q.category));
+      }
+
+      // 2. Try to get chosen difficulty first
+      let pool = catFiltered.filter(q => q.difficulty === selectedDifficulty);
+      
+      // 3. If pool is too small, supplement with other difficulties from the SAME categories
+      if (pool.length < totalQuestionsCount) {
+        const otherDiffs = catFiltered.filter(q => q.difficulty !== selectedDifficulty);
+        pool = [...pool, ...otherDiffs];
+      }
+
+      // 4. If pool is STILL empty (or too small), use all original questions as emergency fallback
+      if (pool.length === 0) {
+        pool = [...originalQuestions];
+      }
+
+      // 5. Duplicate and shuffle if we still don't have enough unique questions to meet requested count
+      let finalQuestions = [];
+      while (finalQuestions.length < totalQuestionsCount) {
+        const batch = [...pool].sort(() => Math.random() - 0.5);
+        finalQuestions = finalQuestions.concat(batch);
+      }
+
+      // 6. Slice exactly to the requested count (Guarantees exactly 10, 25, or 50 questions!)
+      currentQuestions = finalQuestions.slice(0, totalQuestionsCount);
+
+      currentQuestionIdx = 0;
+      score = 0;
+      wrongCount = 0;
+      questionAnswersHistory = [];
+
+      // Update Live scoreboard headers
+      liveCorrectCount.innerText = "0";
+      liveWrongCount.innerText = "0";
+      liveHeaderScore.classList.remove('hidden');
+
+      // Draw initial dynamic indicator dots
+      drawProgressIndicatorDots();
+
+      // Show first question
+      switchPage(pageGame);
+      showQuestion(currentQuestionIdx);
+    }
+
+    // Draw Duolingo-style Progress Map Row
+    function drawProgressIndicatorDots() {
+      const container = document.getElementById('progress-dots');
+      if (!container) return;
+      container.innerHTML = '';
+      currentQuestions.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.id = `dot-progress-${idx}`;
+        dot.className = "w-6 h-6 rounded-full flex-shrink-0 border-2 border-slate-200 bg-slate-100 flex items-center justify-center text-[10px] font-extrabold text-slate-400 transition-all duration-300";
+        dot.innerText = idx + 1;
+        container.appendChild(dot);
+      });
+    }
+
+    // Show single question
+    function showQuestion(index) {
+      clearInterval(timerInterval);
+      
+      const q = currentQuestions[index];
+      if (!q) return;
+
+      document.getElementById('current-q-num').innerText = index + 1;
+      document.getElementById('total-q-num').innerText = currentQuestions.length;
+      document.getElementById('category-badge').innerText = q.category;
+      document.getElementById('question-text').innerText = q.text;
+
+      // Update Live Indicator Active State
+      document.querySelectorAll('#progress-dots > div').forEach((dot, idx) => {
+        if (idx === index) {
+          dot.classList.add('ring-4', 'ring-indigo-200', 'border-indigo-500', 'bg-white', 'scale-110');
+        } else {
+          dot.classList.remove('ring-4', 'ring-indigo-200');
+        }
+      });
+
+      // Update Game mode visual configuration
+      const modeBadge = document.getElementById('game-mode-badge');
+      const timerContainer = document.getElementById('timer-container');
+      if (gameMode === 'cabaran') {
+        modeBadge.className = "bg-rose-100 text-rose-700 px-2.5 py-1 rounded-lg flex items-center space-x-1 font-bold animate-pulse";
+        modeBadge.innerHTML = `<i class="fas fa-stopwatch"></i><span>Cabaran!</span>`;
+        timerContainer.classList.remove('hidden');
+        startChallengeTimer();
+      } else {
+        modeBadge.className = "bg-purple-100 text-purple-700 px-2.5 py-1 rounded-lg flex items-center space-x-1 font-bold";
+        modeBadge.innerHTML = `<i class="fas fa-smile"></i><span>Biasa</span>`;
+        timerContainer.classList.add('hidden');
+      }
+
+      // Hide or Show Canvas tracing layer
+      const canvasHost = document.getElementById('canvas-host');
+      const svgHost = document.getElementById('svg-host');
+      
+      if (q.type === 'tracing') {
+        canvasHost.classList.remove('hidden');
+        svgHost.classList.add('hidden');
+        initTracingCanvas(q.shapeType);
+      } else {
+        canvasHost.classList.add('hidden');
+        svgHost.classList.remove('hidden');
+        svgHost.innerHTML = svgDatabase[q.asset] || '';
+      }
+
+      // Setup dynamic answers with beautiful cycling multi-color theme
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const colorSchemes = [
+        { bg: 'bg-emerald-500 hover:bg-emerald-400', border: 'border-emerald-700' },
+        { bg: 'bg-sky-500 hover:bg-sky-400', border: 'border-sky-700' },
+        { bg: 'bg-amber-500 hover:bg-amber-400', border: 'border-amber-700' },
+        { bg: 'bg-indigo-500 hover:bg-indigo-400', border: 'border-indigo-700' }
+      ];
+
+      q.options.forEach((opt, oIdx) => {
+        const scheme = colorSchemes[oIdx % colorSchemes.length];
+        const btn = document.createElement('button');
+        btn.className = `w-full py-4 px-6 text-white font-extrabold text-base md:text-lg rounded-2xl btn-3d border-b-6 ${scheme.bg} ${scheme.border} tracking-wide flex items-center justify-between transition-transform duration-100`;
+        
+        btn.innerHTML = `
+          <span>${opt}</span>
+          <span class="bg-white/20 w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shadow-inner">
+            ${String.fromCharCode(65 + oIdx)}
+          </span>
+        `;
+
+        btn.addEventListener('click', () => handleAnswerSelect(opt));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    // Challenge mode countdown timer (Updated to 120s / 2min)
+    function startChallengeTimer() {
+      timeLeft = 120;
+      const bar = document.getElementById('timer-bar');
+      if (bar) bar.style.width = '100%';
+
+      timerInterval = setInterval(() => {
+        timeLeft -= 0.1;
+        const pct = (timeLeft / 120) * 100;
+        if (bar) bar.style.width = `${pct}%`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          handleAnswerSelect("[TIADA JAWAPAN - TAMAT MASA]");
+        }
+      }, 100);
+    }
+
+    // Answer Selection Logic
+    function handleAnswerSelect(selectedOption) {
+      clearInterval(timerInterval);
+      const q = currentQuestions[currentQuestionIdx];
+      if (!q) return;
+
+      const isCorrect = (selectedOption === q.answer);
+
+      questionAnswersHistory.push({
+        question: q.text,
+        playerAnswer: selectedOption,
+        isCorrect: isCorrect,
+        correctAnswer: q.answer
+      });
+
+      const currentDot = document.getElementById(`dot-progress-${currentQuestionIdx}`);
+
+      if (isCorrect) {
+        score++;
+        playBeep('correct');
+        liveCorrectCount.innerText = score;
+        
+        if (currentDot) {
+          currentDot.className = "w-6 h-6 rounded-full flex-shrink-0 border-2 border-emerald-500 bg-emerald-500 flex items-center justify-center text-[10px] font-extrabold text-white transform scale-115 transition-all duration-300";
+          currentDot.innerHTML = `<i class="fas fa-check text-[8px]"></i>`;
+        }
+        showToast("Bijak! Jawapan anda betul! 🌟", "success");
+      } else {
+        wrongCount++;
+        playBeep('wrong');
+        liveWrongCount.innerText = wrongCount;
+
+        if (currentDot) {
+          currentDot.className = "w-6 h-6 rounded-full flex-shrink-0 border-2 border-rose-500 bg-rose-500 flex items-center justify-center text-[10px] font-extrabold text-white transform scale-115 transition-all duration-300";
+          currentDot.innerHTML = `<i class="fas fa-times text-[8px]"></i>`;
+        }
+        showToast(`Alamak! Kurang tepat. Jawapan betul: ${q.answer} 💡`, "error");
+      }
+
+      setTimeout(() => {
+        currentQuestionIdx++;
+        if (currentQuestionIdx < currentQuestions.length) {
+          showQuestion(currentQuestionIdx);
+        } else {
+          finishGameSession();
+        }
+      }, 2000);
+    }
+
+    // ==========================================
+    // DRAWING & TRACING ENGINE
+    // ==========================================
+    function initTracingCanvas(shape) {
+      const canvas = document.getElementById('drawing-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const container = canvas.parentElement;
+
+      const size = Math.min(container.clientWidth - 32, 220);
+      canvas.width = size;
+      canvas.height = size;
+
+      isDrawing = false;
+      userTracePath = [];
+      currentTraceTargetIdx = 0;
+
+      tracePoints = [];
+      const mid = size / 2;
+      const radius = size * 0.35;
+
+      if (shape === 'square') {
+        tracePoints = [
+          { x: mid - radius, y: mid - radius },
+          { x: mid + radius, y: mid - radius },
+          { x: mid + radius, y: mid + radius },
+          { x: mid - radius, y: mid + radius },
+          { x: mid - radius, y: mid - radius }
+        ];
+      } else if (shape === 'triangle') {
+        tracePoints = [
+          { x: mid, y: mid - radius },
+          { x: mid + radius, y: mid + radius },
+          { x: mid - radius, y: mid + radius },
+          { x: mid, y: mid - radius }
+        ];
+      } else if (shape === 'rectangle') {
+        const radW = radius * 1.2;
+        const radH = radius * 0.7;
+        tracePoints = [
+          { x: mid - radW, y: mid - radH },
+          { x: mid + radW, y: mid - radH },
+          { x: mid + radW, y: mid + radH },
+          { x: mid - radW, y: mid + radH },
+          { x: mid - radW, y: mid - radH }
+        ];
+      }
+
+      function drawPoints() {
+        ctx.clearRect(0, 0, size, size);
+
+        ctx.beginPath();
+        ctx.moveTo(tracePoints[0].x, tracePoints[0].y);
+        for (let i = 1; i < tracePoints.length; i++) {
+          ctx.lineTo(tracePoints[i].x, tracePoints[i].y);
+        }
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([5, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (userTracePath.length > 0) {
+          ctx.beginPath();
+          ctx.moveTo(userTracePath[0].x, userTracePath[0].y);
+          for (let i = 1; i < userTracePath.length; i++) {
+            ctx.lineTo(userTracePath[i].x, userTracePath[i].y);
+          }
+          ctx.strokeStyle = '#f59e0b';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+        }
+
+        tracePoints.forEach((pt, idx) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+          
+          if (idx === currentTraceTargetIdx) {
+            ctx.fillStyle = '#ef4444';
+            ctx.shadowColor = '#fca5a5';
+            ctx.shadowBlur = 10;
+          } else if (idx < currentTraceTargetIdx) {
+            ctx.fillStyle = '#10b981';
+            ctx.shadowBlur = 0;
+          } else {
+            ctx.fillStyle = '#3b82f6';
+            ctx.shadowBlur = 0;
+          }
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      }
+
+      function startDraw(e) {
+        e.preventDefault();
+        isDrawing = true;
+        const pos = getPos(e);
+        
+        const dist = Math.hypot(pos.x - tracePoints[currentTraceTargetIdx].x, pos.y - tracePoints[currentTraceTargetIdx].y);
+        if (dist < 20) {
+          userTracePath.push(tracePoints[currentTraceTargetIdx]);
+          currentTraceTargetIdx++;
+          playBeep('click');
+        }
+        drawPoints();
+      }
+
+      function moveDraw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        
+        if (userTracePath.length > 0) {
+          drawPoints();
+          ctx.beginPath();
+          ctx.moveTo(userTracePath[userTracePath.length - 1].x, userTracePath[userTracePath.length - 1].y);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.strokeStyle = '#fcd34d';
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        }
+
+        if (currentTraceTargetIdx < tracePoints.length) {
+          const target = tracePoints[currentTraceTargetIdx];
+          const dist = Math.hypot(pos.x - target.x, pos.y - target.y);
+          if (dist < 20) {
+            userTracePath.push(target);
+            currentTraceTargetIdx++;
+            playBeep('click');
+            drawPoints();
+
+            if (currentTraceTargetIdx === tracePoints.length) {
+              isDrawing = false;
+              handleAnswerSelect("Selesai Melukis!");
+            }
+          }
+        }
+      }
+
+      function stopDraw() {
+        isDrawing = false;
+        if (currentTraceTargetIdx < tracePoints.length) {
+          userTracePath = [];
+          currentTraceTargetIdx = 0;
+          drawPoints();
+        }
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      canvas.addEventListener('mouseup', stopDraw);
+      canvas.addEventListener('mouseleave', stopDraw);
+
+      canvas.addEventListener('touchstart', startDraw);
+      canvas.addEventListener('touchmove', moveDraw);
+      canvas.addEventListener('touchend', stopDraw);
+
+      drawPoints();
+    }
+
+    // ==========================================
+    // END OF GAME & PERSISTENCE
+    // ==========================================
+    function finishGameSession() {
+      playBeep('finish');
+      liveHeaderScore.classList.add('hidden');
+
+      const finalMascot = document.getElementById('mascot-final');
+      if (score >= totalQuestionsCount * 0.7) {
+        finalMascot.innerHTML = getMascotSVG('victory');
+        document.getElementById('final-praise').innerText = "Syabas! Hebat Sungguh! 🎉";
+        document.getElementById('final-praise').className = "text-3xl font-extrabold text-emerald-500 text-center";
+      } else {
+        finalMascot.innerHTML = getMascotSVG('sad');
+        document.getElementById('final-praise').innerText = "Usaha Lagi! Anda Boleh! 💪";
+        document.getElementById('final-praise').className = "text-3xl font-extrabold text-amber-500 text-center";
+      }
+
+      document.getElementById('final-score-value').innerText = score;
+      document.getElementById('final-score-total').innerText = totalQuestionsCount;
+      document.getElementById('final-player-display').innerText = playerNameInput.value.trim();
+      
+      const familyCode = familyCodeInput.value.trim().toUpperCase() || "PERIBADI";
+      document.getElementById('final-family-display').innerText = familyCode;
+
+      const analysisList = document.getElementById('analysis-list');
+      analysisList.innerHTML = '';
+
+      questionAnswersHistory.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = `p-4 rounded-2xl border-2 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 transition-all ${item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`;
+        
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center space-x-2">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${item.isCorrect ? 'bg-emerald-200 text-emerald-700' : 'bg-rose-200 text-rose-700'}">${idx + 1}</span>
+              <p class="font-extrabold text-slate-800 text-sm md:text-base">${item.question}</p>
+            </div>
+            <div class="text-xs font-bold pl-8 text-slate-500">
+              <span>Jawapan Anda: </span>
+              <span class="${item.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${item.playerAnswer}</span>
+            </div>
+          </div>
+          ${!item.isCorrect ? `
+            <div class="bg-emerald-100 text-emerald-800 border border-emerald-300 font-extrabold text-xs px-3 py-1.5 rounded-xl ml-8 md:ml-0">
+              <i class="fas fa-check-circle mr-1"></i>Betul: ${item.correctAnswer}
+            </div>
+          ` : `
+            <span class="text-emerald-500 font-extrabold text-sm ml-8 md:ml-0 flex items-center">
+              <i class="fas fa-check-double mr-1"></i>Tepat sekali!
+            </span>
+          `}
+        `;
+        analysisList.appendChild(row);
+      });
+
+      const dateStr = new Date().toLocaleDateString('ms-MY', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const scoreRecord = {
+        name: playerNameInput.value.trim(),
+        familyCode: familyCode,
+        score: score,
+        total: totalQuestionsCount,
+        difficulty: selectedDifficulty,
+        mode: gameMode,
+        date: dateStr
+      };
+
+      // 1. Local storage backup save
+      localHistory.unshift(scoreRecord);
+      try {
+        localStorage.setItem('kinder_klub_local_scores', JSON.stringify(localHistory));
+      } catch (e) {
+        console.warn("Gagal simpan ke localStorage:", e);
+      }
+
+      // Sync family trace input so the newly played score is immediately loaded on trace panel
+      const traceInput = document.getElementById('family-trace-input');
+      if (traceInput) traceInput.value = familyCode;
+      loadFamilyScores();
+      switchPage(pageAnalysis);
+    }
+
+    // ==========================================
+    // SCORE HISTORIES FETCHERS & TRACING RECORD
+    // ==========================================
+    function loadFamilyScores() {
+      const traceInput = document.getElementById('family-trace-input');
+      if (!traceInput) return;
+      const familyCode = traceInput.value.trim().toUpperCase();
+      const listContainer = document.getElementById('family-scores-list');
+      const emptyState = document.getElementById('family-scores-empty');
+
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+
+      if (!familyCode) {
+        showToast("Sila masukkan Kod Famili terlebih dahulu sebelum menjejak rekod!", "error");
+        loadLocalScoresToUI();
+        return;
+      }
+
+      // Sync the primary setup code box
+      const mainCodeInput = document.getElementById('family-code-input');
+      if (mainCodeInput) mainCodeInput.value = familyCode;
+
+      // Filter local history for items matching this family code
+      const filteredLocal = localHistory.filter(item => item.familyCode && item.familyCode.toUpperCase() === familyCode);
+      
+      // Sort by newest date
+      filteredLocal.sort((a, b) => b.date.localeCompare(a.date));
+
+      if (filteredLocal.length > 0) {
+        if (emptyState) emptyState.classList.add('hidden');
+        filteredLocal.forEach(item => {
+          renderScoreRow(item, listContainer);
+        });
+        showToast("Rekod Famili berjaya dikesan & dimuatkan! 🎯", "success");
+      } else {
+        if (emptyState) emptyState.classList.remove('hidden');
+        showToast("Tiada rekod ditemui untuk Kod Famili ini.", "info");
+      }
+    }
+
+    function loadLocalScoresToUI() {
+      const listContainer = document.getElementById('family-scores-list');
+      const emptyState = document.getElementById('family-scores-empty');
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+
+      if (localHistory && localHistory.length > 0) {
+        if (emptyState) emptyState.classList.add('hidden');
+        localHistory.forEach(item => {
+          renderScoreRow(item, listContainer);
+        });
+      } else {
+        if (emptyState) emptyState.classList.remove('hidden');
+      }
+    }
+
+    function renderScoreRow(item, container) {
+      if (!container) return;
+      const card = document.createElement('div');
+      card.className = "bg-slate-50 border border-slate-100 p-3 rounded-2xl flex justify-between items-center text-xs shadow-sm hover:scale-[1.01] transition-transform";
+      
+      const pct = (item.score / item.total) * 100;
+      let badgeColor = "bg-rose-100 text-rose-700 border-rose-200";
+      if (pct >= 80) badgeColor = "bg-emerald-100 text-emerald-700 border-emerald-200";
+      else if (pct >= 50) badgeColor = "bg-amber-100 text-amber-700 border-amber-200";
+
+      card.innerHTML = `
+        <div class="space-y-1 flex-grow pr-2">
+          <div class="flex items-center space-x-1.5 flex-wrap gap-y-1">
+            <span class="font-extrabold text-slate-800 text-sm">${item.name}</span>
+            <span class="bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase">${item.difficulty}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 font-bold flex items-center space-x-2">
+            <span><i class="far fa-calendar-alt mr-1"></i>${item.date}</span>
+            <span>•</span>
+            <span class="text-purple-600 uppercase font-extrabold">Kod: ${item.familyCode}</span>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2 flex-shrink-0">
+          <div class="${badgeColor} px-2.5 py-1.5 rounded-xl font-black border text-center min-w-[55px]">
+            ${item.score}/${item.total}
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    }
+
+    // Trace Scoreboard Button Click
+    btnLoadFamily.addEventListener('click', () => {
+      playBeep('click');
+      loadFamilyScores();
+    });
+
+    btnReplay.addEventListener('click', () => {
+      playBeep('click');
+      switchPage(pageSetup);
+    });
+
+    btnHome.addEventListener('click', () => {
+      playBeep('click');
+      switchPage(pageHome);
+    });
+
+    // ==========================================
+    // INITIAL BOOTSTRAP (Kalis Lag / Non-Blocking)
+    // ==========================================
+    window.addEventListener('load', () => {
+      loadLocalScoresToUI(); // Load instantly for immediate response!
+    });
+
+  </script>
+</body>
+</html>
+
